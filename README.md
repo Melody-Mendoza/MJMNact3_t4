@@ -77,6 +77,117 @@ El sistema permite realizar correctamente las siguientes operaciones:
 - Eliminar registros con confirmación mediante SweetAlert2.
 - Visualizar la relación entre artistas y canciones.
 
+
+---
+
+## Proyecto desplegado en VPS
+
+La aplicación se encuentra publicada en un servidor VPS y puede accederse desde el siguiente enlace:
+
+**URL principal:**
+<http://68.183.115.226:8083/mjmn_act3/artistas>
+
+### Rutas principales
+
+- Artistas:
+  <http://68.183.115.226:8083/mjmn_act3/artistas>
+
+- Canciones:
+  <http://68.183.115.226:8083/mjmn_act3/canciones>
+
+---
+
+
+## Lista de artistas
+
+<p align="center">
+<img src="img/artistas-lista.png" width="850">
+</p>
+
+---
+
+## Registrar un artista
+
+<p align="center">
+<img src="img/artista-nuevo.png" width="700">
+</p>
+
+---
+
+## Editar un artista
+
+<p align="center">
+<img src="img/artista-editar.png" width="700">
+</p>
+
+---
+
+## Confirmación para eliminar un artista
+
+<p align="center">
+<img src="img/artista-eliminar.png" width="500">
+</p>
+
+---
+
+## Lista de canciones
+
+<p align="center">
+<img src="img/canciones-lista.png" width="850">
+</p>
+
+---
+
+## Registrar una canción
+
+<p align="center">
+<img src="img/cancion-nueva.png" width="700">
+</p>
+
+---
+
+## Editar una canción
+
+<p align="center">
+<img src="img/cancion-editar.png" width="700">
+</p>
+
+---
+
+## Confirmación para eliminar una canción
+
+<p align="center">
+<img src="img/cancion-eliminar.png" width="500">
+</p>
+
+---
+
+## Relación entre artistas y canciones
+
+En esta imagen se puede observar que las canciones muestran el nombre del artista correspondiente, demostrando que la relación entre ambas entidades funciona correctamente.
+
+<p align="center">
+<img src="img/relacion.png" width="850">
+</p>
+
+---
+
+## Base de datos
+
+### Tabla Artista
+
+<p align="center">
+<img src="img/mysql-artista.png" width="850">
+</p>
+
+---
+
+### Tabla Canción
+
+<p align="center">
+<img src="img/mysql-cancion.png" width="850">
+</p>
+
 ---
 
 # Conclusión
