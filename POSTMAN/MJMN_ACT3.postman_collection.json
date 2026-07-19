@@ -1,0 +1,202 @@
+{
+  "info": {
+    "_postman_id": "7ceff803-9aa9-4a1e-88a6-30358c6cd146",
+    "name": "MJMN_ACT3",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "56497738",
+    "_collection_link": "https://go.postman.co/collection/56497738-7ceff803-9aa9-4a1e-88a6-30358c6cd146?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "http://68.183.115.226:8083/mjmn_act3/artistas",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://68.183.115.226:8083/mjmn_act3/artistas",
+          "protocol": "http",
+          "host": [
+            "68",
+            "183",
+            "115",
+            "226"
+          ],
+          "port": "8083",
+          "path": [
+            "mjmn_act3",
+            "artistas"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://68.183.115.226:8083/mjmn_act3/artistas/nuevo",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://68.183.115.226:8083/mjmn_act3/artistas/nuevo",
+          "protocol": "http",
+          "host": [
+            "68",
+            "183",
+            "115",
+            "226"
+          ],
+          "port": "8083",
+          "path": [
+            "mjmn_act3",
+            "artistas",
+            "nuevo"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://68.183.115.226:8083/mjmn_act3/artistas/guardar",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "nombre",
+              "value": "Luis Miguel",
+              "type": "text",
+              "uuid": "0ce2644a-2cd0-4cb0-b0e4-89ad9e67166e"
+            },
+            {
+              "key": "genero",
+              "value": "Pop",
+              "type": "text",
+              "uuid": "1a62abff-9509-4422-9c67-8ba979a16ab8"
+            },
+            {
+              "key": "pais",
+              "value": "Mexico",
+              "type": "text",
+              "uuid": "39173dbf-c119-4978-8b01-50d87a2e8c55"
+            }
+          ]
+        },
+        "url": {
+          "raw": "http://68.183.115.226:8083/mjmn_act3/artistas/guardar",
+          "protocol": "http",
+          "host": [
+            "68",
+            "183",
+            "115",
+            "226"
+          ],
+          "port": "8083",
+          "path": [
+            "mjmn_act3",
+            "artistas",
+            "guardar"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://68.183.115.226:8083/mjmn_act3/artistas/editar/1",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://68.183.115.226:8083/mjmn_act3/artistas/editar/1",
+          "protocol": "http",
+          "host": [
+            "68",
+            "183",
+            "115",
+            "226"
+          ],
+          "port": "8083",
+          "path": [
+            "mjmn_act3",
+            "artistas",
+            "editar",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://68.183.115.226:8083/mjmn_act3/artistas/eliminar/1",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://68.183.115.226:8083/mjmn_act3/artistas/eliminar/1",
+          "protocol": "http",
+          "host": [
+            "68",
+            "183",
+            "115",
+            "226"
+          ],
+          "port": "8083",
+          "path": [
+            "mjmn_act3",
+            "artistas",
+            "eliminar",
+            "1"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://68.183.115.226:8083/mjmn_act3/canciones",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://68.183.115.226:8083/mjmn_act3/canciones",
+          "protocol": "http",
+          "host": [
+            "68",
+            "183",
+            "115",
+            "226"
+          ],
+          "port": "8083",
+          "path": [
+            "mjmn_act3",
+            "canciones"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "http://68.183.115.226:8083/mjmn_act3/canciones/nuevo",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://68.183.115.226:8083/mjmn_act3/canciones/nuevo",
+          "protocol": "http",
+          "host": [
+            "68",
+            "183",
+            "115",
+            "226"
+          ],
+          "port": "8083",
+          "path": [
+            "mjmn_act3",
+            "canciones",
+            "nuevo"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
