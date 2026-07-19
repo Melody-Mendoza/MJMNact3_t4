@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Biblioteca Musical Mexicana | Artistas</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #FFF5F8;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .card {
+            border: none;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .12);
+        }
+
+        .card-header {
+            background: #D81B60;
+            color: white;
+            padding: 22px 28px;
+        }
+
+        .card-header h2 {
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .card-header p {
+            margin: 4px 0 0;
+            opacity: .9;
+        }
+
+        .btn-principal {
+            background: #D81B60;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 8px 18px;
+            font-weight: 600;
+        }
+
+        .btn-principal:hover {
+            background: #C2185B;
+            color: white;
+        }
+
+        .btn-outline-pink {
+            border: 1px solid #D81B60;
+            color: #D81B60;
+            border-radius: 10px;
+            padding: 8px 18px;
+            font-weight: 600;
+        }
+
+        .btn-outline-pink:hover {
+            background: #D81B60;
+            color: white;
+        }
+
+        table {
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        thead {
+            background: #F8BBD0;
+        }
+
+        thead th {
+            color: #7A1241;
+            font-weight: 700;
+            border: none !important;
+        }
+
+        tbody tr:hover {
+            background: #FFF0F5;
+        }
+
+        .btn-warning,
+        .btn-danger {
+            border-radius: 8px;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container py-5">
+        <div class="card">
+            <div class="card-header">
+                <h2>Biblioteca Musical Mexicana</h2>
+                <p>Administración de Artistas</p>
+            </div>
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h4 class="mb-1">Catálogo de Artistas</h4>
+                        <p class="text-muted mb-0">
+                            Administra los artistas registrados en el sistema.
+                        </p>
+                    </div>
+                    <div>
+                        <a th:href="@{/artistas/nuevo}" class="btn btn-principal">
+                            Nuevo Artista
+                        </a>
+                        <a th:href="@{/canciones}" class="btn btn-outline-pink">
+                            Ver Canciones
+                        </a>
+                    </div>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Género</th>
+                                <th>País</th>
+                                <th class="text-center">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="artista : ${artistas}">
+                                <td th:text="${artista.id}"></td>
+                                <td th:text="${artista.nombre}"></td>
+                                <td th:text="${artista.genero}"></td>
+                                <td th:text="${artista.pais}"></td>
+                                <td class="text-center">
+                                    <a class="btn btn-warning btn-sm"
+                                        th:href="@{/artistas/editar/{id}(id=${artista.id})}">
+                                        Editar
+                                    </a>
+                                    <a class="btn btn-danger btn-sm eliminarBtn"
+                                        th:href="@{/artistas/eliminar/{id}(id=${artista.id})}">
+                                        Eliminar
+                                    </a>
+                                </td>
+                            </tr>
+                            <tr th:if="${#lists.isEmpty(artistas)}">
+                                <td colspan="5" class="text-center text-muted py-4">
+                                    No hay artistas registrados.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        document.querySelectorAll(".eliminarBtn").forEach(btn => {
+            btn.addEventListener("click", function (e) {
+                e.preventDefault();
+                const url = this.href;
+                Swal.fire({
+                    title: '¿Eliminar artista?',
+                    text: 'Esta acción no podrá deshacerse.',
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#D81B60',
+                    cancelButtonColor: '#6c757d',
+                    confirmButtonText: 'Sí, eliminar',
+                    cancelButtonText: 'Cancelar'
+
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        window.location.href = url;
+                    }
+                });
+            });
+        });
+
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Biblioteca Musical Mexicana | Canción</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #FFF5F8;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .card {
+            border: none;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, .12);
+        }
+
+        .card-header {
+            background: #D81B60;
+            color: white;
+            padding: 22px 28px;
+        }
+
+        .card-header h2 {
+            margin: 0;
+            font-weight: 700;
+        }
+
+        .card-header p {
+            margin: 4px 0 0;
+            opacity: .9;
+        }
+
+        .card-body {
+            padding: 35px;
+        }
+
+        label {
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .form-control,
+        .form-select {
+            border-radius: 10px;
+            border: 1px solid #d9d9d9;
+            padding: 10px 14px;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #D81B60;
+            box-shadow: 0 0 0 .2rem rgba(216, 27, 96, .15);
+        }
+
+        .btn-principal {
+            background: #D81B60;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 22px;
+            font-weight: 600;
+        }
+
+        .btn-principal:hover {
+            background: #C2185B;
+            color: white;
+        }
+
+        .btn-secundario {
+            background: white;
+            color: #D81B60;
+            border: 1px solid #D81B60;
+            border-radius: 10px;
+            padding: 10px 22px;
+            font-weight: 600;
+        }
+
+        .btn-secundario:hover {
+            background: #D81B60;
+            color: white;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container py-5">
+        <div class="card">
+            <div class="card-header">
+                <h2>Biblioteca Musical Mexicana</h2>
+                <p th:if="${cancion.id == null}">
+                    Registro de Canción
+                </p>
+                <p th:unless="${cancion.id == null}">
+                    Edición de Canción
+                </p>
+            </div>
+            <div class="card-body">
+                <form th:action="@{/canciones/guardar}" th:object="${cancion}" method="post">
+                    <input type="hidden" th:field="*{id}">
+                    <div class="mb-4">
+                        <label>Título</label>
+                        <input type="text" class="form-control" th:field="*{titulo}"
+                            placeholder="Ejemplo: Volver, Volver" required>
+                    </div>
+                    <div class="mb-4">
+                        <label>Álbum</label>
+                        <input type="text" class="form-control" th:field="*{album}"
+                            placeholder="Ejemplo: El Ídolo de México" required>
+                    </div>
+                    <div class="mb-4">
+                        <label>Duración</label>
+                        <input type="text" class="form-control" th:field="*{duracion}" placeholder="Ejemplo: 2:58"
+                            required>
+                    </div>
+                    <div class="mb-4">
+                        <label>Año de lanzamiento</label>
+                        <input type="number" class="form-control" th:field="*{anioLanzamiento}"
+                            placeholder="Ejemplo: 1972" required>
+                    </div>
+                    <div class="mb-4">
+                        <label>Artista</label>
+                        <select class="form-select" name="artista.id" required>
+                            <option value="">Seleccione un artista</option>
+                            <option th:each="artista : ${artistas}" th:value="${artista.id}" th:text="${artista.nombre}"
+                                th:selected="${cancion.artista != null && cancion.artista.id == artista.id}">
+                            </option>
+                        </select>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-principal">
+                            <span th:if="${cancion.id == null}">
+                                Guardar
+                            </span>
+
+                            <span th:unless="${cancion.id == null}">
+                                Actualizar
+                            </span>
+                        </button>
+                        <a th:href="@{/canciones}" class="btn btn-secundario">
+                            Cancelar
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
